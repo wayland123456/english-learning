@@ -98,7 +98,7 @@ const Portfolio = {
                     var attrCount = g.attractions ? g.attractions.length : 0;
                     var dateStr = new Date(g.created_at).toLocaleDateString('zh-CN', {month:'short',day:'numeric'});
                     html += '<div class="portfolio-card" onclick="Portfolio.guide.view(' + i + ')">';
-                    html += '<div class="portfolio-card-icon" style="font-size:1.8rem;background:linear-gradient(135deg,rgba(102,126,234,0.08),rgba(118,75,162,0.08));padding:0.6rem;border-radius:12px;">' + flag + '</div>';
+                    html += '<div class="portfolio-card-thumb"><span>' + flag + '</span><img src="img/countries/' + (g.country_id || 'uk') + '.svg" alt="" loading="lazy" onerror="this.remove()"></div>';
                     html += '<div class="portfolio-card-info"><div class="portfolio-card-title">' + flag + ' ' + countryCN + ' Travel Guide</div>';
                     html += '<div class="portfolio-card-meta">📍 ' + attrCount + ' 个景点 · 📅 ' + dateStr + '</div>';
                     // 进度指示条
@@ -270,67 +270,126 @@ const Portfolio = {
             App.toast('攻略生成成功！', 'success');
         },
 
+        _intro(guide, items) {
+            var map = {
+                uk: 'Four nations on one small island, with a thousand years of history stacked on top of each other. Red buses, royal palaces, and rainy afternoons that somehow make every photo look better. Start in London, then let the countryside slow you down.',
+                usa: 'From the skyscrapers of Manhattan to the red rock of the Grand Canyon, the USA is a country built on scale. The distances are big, the portions are bigger, and every state feels like a different country.',
+                australia: 'Australia is a continent pretending to be a country. Wildlife you will not find anywhere else, beaches that run for miles, and a red desert at its heart. Bring sunscreen, because the sun here does not negotiate.',
+                canada: 'Canada is what happens when a country decides to be polite about its wilderness. Turquoise lakes, Rocky Mountain peaks, and cities clean enough to eat off. Two languages, endless forests, and maple syrup on almost everything.',
+                ireland: 'Ireland is small, green, and full of stories. Cliffs drop straight into the Atlantic, pubs hold music that starts at nine and ends when nobody remembers, and the weather changes its mind every twenty minutes.',
+                newzealand: 'New Zealand looks like someone designed a country specifically for filming. Fiords, volcanoes, rolling green hills, and sheep that outnumber people six to one. Everything is close, and everything is dramatic.'
+            };
+            if (map[guide.country_id]) return map[guide.country_id];
+            if (items.length > 0 && items[0].description) return items[0].description;
+            return 'A personal travel guide to ' + (guide.country || 'this destination') + ', built from everything learned along the way.';
+        },
+
         _renderResult(guide, index) {
-            var html = '<div class="pf-header-small"><button class="pf-back-btn" onclick="Portfolio.guide.init()"><i class="fas fa-arrow-left"></i> 返回列表</button><h2>' + (guide.flag || '🌍') + ' ' + (guide.countryCN || guide.country) + ' Travel Guide</h2></div>';
+            var country = null;
+            for (var i = 0; i < DATA.resources.length; i++) {
+                if (DATA.resources[i].id === guide.country_id) { country = DATA.resources[i]; break; }
+            }
+
+            // 景点解析：兼容旧数据（只存了标题字符串）与 new 版（完整对象）
+            var items = (guide.attractions || []).map(function (item) {
+                if (item && typeof item === 'object') return item;
+                var hit = null;
+                if (country) {
+                    for (var k = 0; k < country.attractions.length; k++) {
+                        if (country.attractions[k].title === item) { hit = country.attractions[k]; break; }
+                    }
+                }
+                return hit || { title: String(item), location: '', description: '', vocabulary: [] };
+            });
+
+            var cid = guide.country_id || 'uk';
+            var created = guide.created_at ? new Date(guide.created_at) : new Date();
+            var dateStr = created.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+            var foodEmoji = ['🍽️', '🥘', '🍰', '🥖', '🍤'];
+
+            var html = '<div class="pf-header-small"><button class="pf-back-btn" onclick="Portfolio.guide.init()"><i class="fas fa-arrow-left"></i> 返回列表</button><h2>' + (guide.countryCN || guide.country || '') + ' Travel Guide</h2></div>';
             html += '<div class="guide-result">';
 
-            // Title Hero — 增强版
-            html += '<div class="guide-result-hero">';
-            html += '<span style="font-size:2.8rem;display:block;margin-bottom:0.4rem;">' + (guide.flag || '🌍') + '</span>';
-            html += '<h1>My Travel Guide to ' + (guide.country || '') + '</h1>';
-            html += '<p style="margin-top:0.5rem;font-size:0.82rem;color:var(--text-light);"><i class="far fa-calendar-alt"></i> Created on ' + new Date(guide.created_at).toLocaleDateString('zh-CN', {year:'numeric',month:'long',day:'numeric'}) + '</p>';
-            // 快速统计
-            html += '<div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;">';
-            if (guide.attractions && guide.attractions.length > 0) {
-                html += '<span style="font-size:0.72rem;background:rgba(99,102,241,0.08);color:var(--primary);padding:3px 10px;border-radius:20px;font-weight:500;">📍 ' + guide.attractions.length + ' 景点</span>';
+            // Hero：国家封面 + 统计
+            html += '<div class="gd-hero">';
+            html += '<div class="gd-hero-media"><img src="img/countries/' + cid + '.svg" alt="' + (guide.country || '') + '" onerror="this.remove()"></div>';
+            html += '<div class="gd-hero-body">';
+            html += '<div class="gd-hero-eyebrow">My travel guide</div>';
+            html += '<div class="gd-hero-title">' + (guide.country || '') + '</div>';
+            html += '<div class="gd-hero-sub"><i class="far fa-calendar-alt"></i> ' + dateStr + '</div>';
+            html += '<div class="gd-stats">';
+            html += '<span class="gd-stat"><b>' + items.length + '</b> 景点</span>';
+            if (guide.foods && guide.foods.length > 0) html += '<span class="gd-stat"><b>' + guide.foods.length + '</b> 美食</span>';
+            if (guide.phrases && guide.phrases.length > 0) html += '<span class="gd-stat"><b>' + guide.phrases.length + '</b> 短语</span>';
+            html += '</div></div></div>';
+
+            html += '<div class="gd-intro">' + Portfolio.guide._intro(guide, items) + '</div>';
+
+            // 景点：图文卡片
+            html += '<div class="gd-sec"><div class="gd-sec-title"><i class="fas fa-star" style="color:#f59e0b;"></i> Must-visit places</div>';
+            if (items.length === 0) {
+                html += '<div class="gd-intro" style="border-left-color:var(--border);">还没有选择景点。</div>';
             }
-            if (guide.foods && guide.foods.length > 0) {
-                html += '<span style="font-size:0.72rem;background:rgba(220,38,38,0.06);color:#dc2626;padding:3px 10px;border-radius:20px;font-weight:500;">🍽️ ' + guide.foods.length + ' 美食</span>';
-            }
+            items.forEach(function (a, idx) {
+                var attrIdx = -1;
+                if (country) {
+                    for (var m = 0; m < country.attractions.length; m++) {
+                        if (country.attractions[m].title === a.title) { attrIdx = m; break; }
+                    }
+                }
+                var imgSrc = attrIdx >= 0 ? 'img/attractions/' + cid + '-' + attrIdx + '.svg' : '';
+                html += '<article class="gd-attr">';
+                html += '<div class="gd-media">';
+                html += '<i class="fas fa-mountain gd-media-ph"></i>';
+                if (imgSrc) {
+                    html += '<img src="' + imgSrc + '" alt="' + a.title + '" loading="lazy" onerror="this.remove()">';
+                }
+                html += '<span class="gd-attr-num">' + (idx < 9 ? '0' : '') + (idx + 1) + '</span>';
+                html += '</div>';
+                html += '<div class="gd-attr-body">';
+                html += '<h4 class="gd-attr-title">' + a.title + '</h4>';
+                if (a.location) html += '<div class="gd-attr-loc"><i class="fas fa-map-marker-alt"></i> ' + a.location + '</div>';
+                if (a.description) html += '<p class="gd-attr-desc">' + a.description + '</p>';
+                if (a.vocabulary && a.vocabulary.length > 0) {
+                    html += '<div class="gd-vocab">';
+                    a.vocabulary.forEach(function (v) {
+                        html += '<span>' + String(v.word || '').trim() + '<em>' + (v.meaning || '') + '</em></span>';
+                    });
+                    html += '</div>';
+                }
+                html += '</div></article>';
+            });
+            html += '</div>';
+
+            // 短语：对话气泡
             if (guide.phrases && guide.phrases.length > 0) {
-                html += '<span style="font-size:0.72rem;background:rgba(16,185,129,0.08);color:#059669;padding:3px 10px;border-radius:20px;font-weight:500;">💬 ' + guide.phrases.length + ' 短语</span>';
-            }
-            html += '</div></div>';
-
-            // Intro
-            html += '<div class="guide-section" style="border-left:4px solid var(--primary);"><h3><i class="fas fa-globe-americas"></i> About ' + (guide.country || '') + '</h3><p style="line-height:1.8;">' + (guide.country || 'This destination') + ' is a beautiful place with amazing sights, rich culture, and delicious food. Here is my personal travel guide — crafted just for you! ✨</p></div>';
-
-            // Attractions — 带图标编号
-            html += '<div class="guide-section"><h3><i class="fas fa-star" style="color:#f59e0b;"></i> Must-Visit Places</h3><ul style="padding:0;margin:0;list-style:none;">';
-            if (guide.attractions && guide.attractions.length > 0) {
-                guide.attractions.forEach(function(a, idx) {
-                    html += '<li style="padding:0.55rem 0;display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--text);border-bottom:1px solid var(--bg);"><span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:0.7rem;font-weight:700;flex-shrink:0;">' + (idx+1) + '</span>' + a + '</li>';
-                });
-            } else {
-                html += '<li style="color:var(--text-light);">暂未选择景点</li>';
-            }
-            html += '</ul></div>';
-
-            // Phrases — 卡片式
-            if (guide.phrases && guide.phrases.length > 0) {
-                html += '<div class="guide-section"><h3><i class="fas fa-comment-dots" style="color:#10b981;"></i> Useful English Phrases</h3><div style="display:flex;flex-wrap:wrap;gap:0.45rem;">';
-                guide.phrases.forEach(function(p) {
-                    html += '<span style="background:rgba(16,185,129,0.07);color:#059669;padding:0.4rem 0.75rem;border-radius:20px;font-size:0.84rem;border:1px solid rgba(16,185,129,0.12);">"' + p + '"</span>';
+                html += '<div class="gd-sec"><div class="gd-sec-title"><i class="fas fa-comment-dots" style="color:#10b981;"></i> Useful English phrases</div><div class="gd-phrases">';
+                guide.phrases.forEach(function (p) {
+                    html += '<div class="gd-bubble">' + p + '</div>';
                 });
                 html += '</div></div>';
             }
 
-            // Foods
+            // 美食：卡片网格
             if (guide.foods && guide.foods.length > 0) {
-                html += '<div class="guide-section"><h3><i class="fas fa-utensils" style="color:#f97316;"></i> Must-Try Food 🤤</h3><p style="line-height:1.7;">I want to try: <strong>' + guide.foods.join('</strong>, <strong>') + '</strong>.</p></div>';
+                html += '<div class="gd-sec"><div class="gd-sec-title"><i class="fas fa-utensils" style="color:#f97316;"></i> Must-try food</div><div class="gd-foods">';
+                guide.foods.forEach(function (f, fi) {
+                    html += '<div class="gd-food"><span class="gd-food-ico">' + foodEmoji[fi % foodEmoji.length] + '</span><span class="gd-food-name">' + f + '</span></div>';
+                });
+                html += '</div></div>';
             }
 
-            // Gifts
+            // 礼物：标签条
             if (guide.gifts && guide.gifts.length > 0) {
-                html += '<div class="guide-section"><h3><i class="fas fa-gift" style="color:#ec4899;"></i> Souvenirs for... 🎁</h3><p>I will bring souvenirs for: <strong>' + guide.gifts.join(', ') + '</strong>.</p></div>';
+                html += '<div class="gd-sec"><div class="gd-sec-title"><i class="fas fa-gift" style="color:#ec4899;"></i> Souvenirs for</div><div class="gd-gifts">';
+                guide.gifts.forEach(function (g) {
+                    html += '<span class="gd-gift"><i class="fas fa-gift"></i> ' + g + '</span>';
+                });
+                html += '</div></div>';
             }
 
-            // Footer
-            html += '<div class="guide-result-footer"><p style="font-size:0.76rem;">This travel guide was created using <strong>Travelling Around the World</strong> learning platform 🌏✨</p></div>';
-
-            // Actions
+            html += '<div class="guide-result-footer"><p style="font-size:0.76rem;">Created with <strong>Travelling Around the World</strong> · 环游世界英语学习平台</p></div>';
             html += '<div class="guide-actions"><button class="pf-generate-btn pf-btn-secondary" onclick="Portfolio.guide.create()"><i class="fas fa-plus-circle"></i> 再创建一篇</button><button class="pf-generate-btn pf-btn-ghost" onclick="Portfolio.guide.init()"><i class="fas fa-list"></i> 返回列表</button></div>';
-
             html += '</div>';
             return html;
         },

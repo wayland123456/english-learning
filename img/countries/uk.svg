@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#161d38"/><stop offset="0.55" stop-color="#44558c"/><stop offset="1" stop-color="#9aa7c9"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd9a0" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<circle cx="930" cy="210" r="150" fill="url(#glow)"/>
+<circle cx="930" cy="210" r="52" fill="#ffd9a0" opacity="0.82"/>
+<path d="M0 430 L140 360 L260 410 L400 334 L540 396 L700 412 L860 346 L1010 402 L1140 370 L1200 418 L1200 600 L0 600 Z" fill="#3c4a75" opacity="0.28"/>
+<g fill="#dfe6ff" opacity="0.16"><ellipse cx="210" cy="120" rx="120" ry="34"/><ellipse cx="300" cy="104" rx="80" ry="26"/><ellipse cx="880" cy="86" rx="140" ry="30"/><ellipse cx="800" cy="72" rx="74" ry="22"/></g>
+<g fill="#0d1322"><rect x="286" y="250" width="28" height="290"/><rect x="272" y="190" width="56" height="74"/><path d="M272 190 L300 126 L328 190 Z"/><path d="M296 118 L300 96 L304 118 Z"/><rect x="348" y="392" width="300" height="148"/><rect x="360" y="372" width="20" height="22"/><rect x="404" y="372" width="20" height="22"/><rect x="448" y="372" width="20" height="22"/><rect x="492" y="372" width="20" height="22"/><rect x="536" y="372" width="20" height="22"/><rect x="580" y="372" width="20" height="22"/><rect x="628" y="330" width="34" height="210"/><path d="M628 330 L645 296 L662 330 Z"/><rect x="176" y="470" width="86" height="70"/><path d="M176 470 L219 436 L262 470 Z"/></g>
+<g stroke="#0d1322" stroke-width="10" fill="none"><circle cx="880" cy="318" r="146"/><line x1="734" y1="318" x2="1026" y2="318"/><line x1="880" y1="172" x2="880" y2="464"/><line x1="777" y1="215" x2="983" y2="421"/><line x1="983" y1="215" x2="777" y2="421"/></g><circle cx="880" cy="318" r="16" fill="#0d1322"/><path d="M796 470 L812 470 L822 600 L786 600 Z" fill="#0d1322"/><path d="M948 470 L964 470 L974 600 L938 600 Z" fill="#0d1322"/><path d="M0 510 L200 532 L420 504 L640 526 L860 500 L1080 528 L1200 514 L1200 600 L0 600 Z" fill="#0d1322" opacity="0.55"/><circle cx="300" cy="216" r="15" fill="#f0e2b8" opacity="0.62"/>
+</svg>

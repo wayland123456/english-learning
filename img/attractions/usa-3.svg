@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#111a33"/><stop offset="0.55" stop-color="#3d4f80"/><stop offset="1" stop-color="#d09a72"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffb37a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<circle cx="250" cy="180" r="160" fill="url(#glow)"/>
+<circle cx="250" cy="180" r="50" fill="#ffb37a" opacity="0.8"/>
+<path d="M0 520 L0 450 L110 482 L220 414 L330 500 L440 432 L550 464 L660 450 L770 482 L880 414 L990 500 L1100 432 L1200 520 L1200 750 L0 750 Z" fill="#31406a" opacity="0.25"/><path d="M30 620 L52 500 L74 620 Z" fill="#0d1322"/><path d="M104 620 L126 460 L148 620 Z" fill="#0d1322"/><path d="M178 620 L200 420 L222 620 Z" fill="#0d1322"/><path d="M252 620 L274 380 L296 620 Z" fill="#0d1322"/><path d="M326 620 L348 500 L370 620 Z" fill="#0d1322"/><path d="M400 620 L422 460 L444 620 Z" fill="#0d1322"/><path d="M474 620 L496 420 L518 620 Z" fill="#0d1322"/><path d="M548 620 L570 380 L592 620 Z" fill="#0d1322"/><path d="M622 620 L644 500 L666 620 Z" fill="#0d1322"/><path d="M696 620 L718 460 L740 620 Z" fill="#0d1322"/><path d="M770 620 L792 420 L814 620 Z" fill="#0d1322"/><path d="M844 620 L866 380 L888 620 Z" fill="#0d1322"/><path d="M918 620 L940 500 L962 620 Z" fill="#0d1322"/><path d="M992 620 L1014 460 L1036 620 Z" fill="#0d1322"/><path d="M1066 620 L1088 420 L1110 620 Z" fill="#0d1322"/><path d="M1140 620 L1162 380 L1184 620 Z" fill="#0d1322"/><ellipse cx="620" cy="618" rx="150" ry="26" fill="#8fb7c9" opacity="0.55"/><g stroke="#dff0f5" stroke-width="16" opacity="0.5" fill="none" stroke-linecap="round"><path d="M620 600 C600 520 660 470 630 400"/><path d="M596 600 C570 520 610 460 580 386"/><path d="M648 600 C660 520 700 470 676 404"/></g><g fill="#e8f3f6" opacity="0.28"><ellipse cx="600" cy="330" rx="70" ry="34"/><ellipse cx="650" cy="270" rx="56" ry="28"/><ellipse cx="600" cy="212" rx="44" ry="22"/></g>
+</svg>

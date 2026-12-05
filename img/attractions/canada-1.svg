@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0f2237"/><stop offset="0.55" stop-color="#38607f"/><stop offset="1" stop-color="#a8c9d8"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe7c0" stop-opacity="0.7"/><stop offset="1" stop-color="#ffe7c0" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<circle cx="900" cy="170" r="160" fill="url(#glow)"/>
+<circle cx="900" cy="170" r="50" fill="#ffe7c0" opacity="0.8"/>
+<path d="M0 460 L0 390 L110 422 L220 354 L330 440 L440 372 L550 404 L660 390 L770 422 L880 354 L990 440 L1100 372 L1200 460 L1200 750 L0 750 Z" fill="#2c4a63" opacity="0.25"/><path d="M0 640 L200 340 L340 520 L440 380 L620 640 Z" fill="#0d1322"/><path d="M500 640 L720 300 L900 540 L980 440 L1200 640 Z" fill="#0d1322"/><g fill="#f0f8fb" opacity="0.72"><path d="M150 400 L200 340 L250 400 L226 388 L200 406 L176 386 Z"/><path d="M670 356 L720 300 L770 356 L746 344 L720 362 L696 342 Z"/></g><path d="M60 640 L82 550 L104 640 Z" fill="#0d1322"/><path d="M156 640 L178 520 L200 640 Z" fill="#0d1322"/><path d="M252 640 L274 490 L296 640 Z" fill="#0d1322"/><path d="M348 640 L370 550 L392 640 Z" fill="#0d1322"/><path d="M444 640 L466 520 L488 640 Z" fill="#0d1322"/><path d="M540 640 L562 490 L584 640 Z" fill="#0d1322"/><path d="M636 640 L658 550 L680 640 Z" fill="#0d1322"/><path d="M732 640 L754 520 L776 640 Z" fill="#0d1322"/><path d="M828 640 L850 490 L872 640 Z" fill="#0d1322"/><path d="M924 640 L946 550 L968 640 Z" fill="#0d1322"/><path d="M1020 640 L1042 520 L1064 640 Z" fill="#0d1322"/><path d="M1116 640 L1138 490 L1160 640 Z" fill="#0d1322"/><rect x="0" y="640" width="1200" height="110" fill="#4a7a94" opacity="0.5"/><g stroke="#cfe0ea" stroke-width="4" opacity="0.35" fill="none"><path d="M60 686 q26 -12 52 0 t52 0 t52 0"/><path d="M320 728 q26 -12 52 0 t52 0 t52 0"/><path d="M580 686 q26 -12 52 0 t52 0 t52 0"/><path d="M840 728 q26 -12 52 0 t52 0 t52 0"/></g><g opacity="0.3"><path d="M0 700 L200 470 L340 620 L440 500 L620 700 Z" fill="#a8c9d8"/><path d="M500 700 L720 440 L900 630 L980 550 L1200 700 Z" fill="#a8c9d8"/></g>
+</svg>

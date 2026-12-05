@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#111a33"/><stop offset="0.55" stop-color="#3d4f80"/><stop offset="1" stop-color="#d09a72"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffb37a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<circle cx="250" cy="230" r="160" fill="url(#glow)"/>
+<circle cx="250" cy="230" r="50" fill="#ffb37a" opacity="0.8"/>
+<path d="M0 520 L0 450 L110 482 L220 414 L330 500 L440 432 L550 464 L660 450 L770 482 L880 414 L990 500 L1100 432 L1200 520 L1200 750 L0 750 Z" fill="#31406a" opacity="0.25"/><g fill="#0d1322" opacity="0.55"><rect x="60" y="500" width="54" height="180"/><rect x="128" y="440" width="46" height="240"/><rect x="188" y="530" width="70" height="150"/><rect x="272" y="470" width="50" height="210"/><rect x="336" y="546" width="64" height="134"/><rect x="820" y="514" width="58" height="166"/><rect x="892" y="452" width="48" height="228"/><rect x="954" y="536" width="72" height="144"/><rect x="1040" y="486" width="52" height="194"/><rect x="1106" y="556" width="60" height="124"/></g><g fill="#0d1322"><rect x="430" y="560" width="340" height="120"/><rect x="470" y="500" width="260" height="64"/><rect x="560" y="360" width="80" height="146"/><path d="M540 360 L640 360 L622 268 L558 268 Z"/><circle cx="590" cy="242" r="30"/><path d="M558 268 L500 160 L522 148 L576 250 Z"/><rect x="492" y="96" width="22" height="66"/><path d="M622 290 L690 220 L708 234 L640 306 Z"/></g><circle cx="503" cy="80" r="26" fill="#ffc9a0" opacity="0.9"/><rect x="0" y="640" width="1200" height="110" fill="#3f5a86" opacity="0.4"/><g stroke="#cfe0ea" stroke-width="4" opacity="0.35" fill="none"><path d="M60 686 q26 -12 52 0 t52 0 t52 0"/><path d="M320 728 q26 -12 52 0 t52 0 t52 0"/><path d="M580 686 q26 -12 52 0 t52 0 t52 0"/><path d="M840 728 q26 -12 52 0 t52 0 t52 0"/></g>
+</svg>

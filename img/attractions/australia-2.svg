@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1b1030"/><stop offset="0.55" stop-color="#6a3a58"/><stop offset="1" stop-color="#e8a173"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffcf9a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<circle cx="200" cy="220" r="160" fill="url(#glow)"/>
+<circle cx="200" cy="220" r="50" fill="#ffcf9a" opacity="0.8"/>
+<path d="M240 750 L240 600 C300 470 420 400 580 400 C740 400 860 470 920 600 L920 750 Z" fill="#a8543f"/><path d="M240 600 C300 470 420 400 580 400 C740 400 860 470 920 600 L920 640 C840 520 720 456 580 456 C440 456 320 520 240 640 Z" fill="#c26a4c" opacity="0.85"/><g stroke="#8a4232" stroke-width="8" opacity="0.5" fill="none"><path d="M400 700 C420 640 470 600 520 580"/><path d="M640 710 C660 650 700 610 760 590"/></g><path d="M110 340 L190 316 L150 352 L170 356 Z" fill="#0d1322" opacity="0.55"/><rect x="0" y="750" width="1200" height="0" fill="#8a4232" opacity="0.5"/>
+</svg>

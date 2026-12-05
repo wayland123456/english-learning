@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0d2a34"/><stop offset="0.55" stop-color="#2c5f6a"/><stop offset="1" stop-color="#93bfc1"/>
+</linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe9b8" stop-opacity="0.7"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<circle cx="900" cy="170" r="160" fill="url(#glow)"/>
+<circle cx="900" cy="170" r="50" fill="#ffe9b8" opacity="0.8"/>
+<path d="M0 430 L0 360 L110 392 L220 324 L330 410 L440 342 L550 374 L660 360 L770 392 L880 324 L990 410 L1100 342 L1200 430 L1200 750 L0 750 Z" fill="#255059" opacity="0.25"/><path d="M0 640 L190 340 L330 520 L430 380 L620 640 Z" fill="#0d1322"/><path d="M520 640 L720 320 L900 540 L1000 440 L1200 640 Z" fill="#0d1322"/><rect x="0" y="620" width="1200" height="130" fill="#2f6b74" opacity="0.45"/><g stroke="#cfe0ea" stroke-width="4" opacity="0.35" fill="none"><path d="M60 666 q26 -12 52 0 t52 0 t52 0"/><path d="M320 708 q26 -12 52 0 t52 0 t52 0"/><path d="M580 666 q26 -12 52 0 t52 0 t52 0"/><path d="M840 708 q26 -12 52 0 t52 0 t52 0"/></g><g stroke="#0d1322" stroke-width="4" fill="none" opacity="0.85"><line x1="120" y1="620" x2="980" y2="330"/><line x1="120" y1="620" x2="120" y2="668"/><line x1="228" y1="584" x2="228" y2="632"/><line x1="336" y1="548" x2="336" y2="596"/><line x1="444" y1="512" x2="444" y2="560"/><line x1="552" y1="476" x2="552" y2="524"/><line x1="660" y1="440" x2="660" y2="488"/><line x1="768" y1="404" x2="768" y2="452"/><line x1="876" y1="368" x2="876" y2="416"/><line x1="984" y1="332" x2="984" y2="380"/></g><g fill="#0d1322"><rect x="140" y="604" width="18" height="14"/><rect x="248" y="568" width="18" height="14"/><rect x="356" y="532" width="18" height="14"/><rect x="464" y="496" width="18" height="14"/><rect x="572" y="460" width="18" height="14"/><rect x="680" y="424" width="18" height="14"/><rect x="788" y="388" width="18" height="14"/><rect x="896" y="352" width="18" height="14"/></g>
+</svg>
