@@ -90,8 +90,8 @@ body{
 }
 .dice{
   --s:clamp(172px,24vw,300px);
-  width:var(--s);height:var(--s);position:relative;top:-4.5%;transform-style:preserve-3d;
-  transform:rotateX(-18deg) rotateY(22deg) rotateX(0deg) rotateY(0deg);
+  width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;
+  transform:translateY(-4.5%) rotateX(-18deg) rotateY(22deg) rotateX(0deg) rotateY(0deg);
   transition:transform 2.6s cubic-bezier(.17,.84,.22,1);
 }
 .face{
@@ -543,6 +543,7 @@ textarea:focus{outline:none;border-color:rgba(53,224,208,.55)}
 
   /* ---------------- 骰子 ---------------- */
   var tiltX = -18, tiltY = 22;                   // 外层：待机时的观察角度
+  var dy = -4.5;                                 // 竖向补偿：抵消透视造成的重心偏移
   var rx = 0, ry = 0, busy = false;              // 内层：转到哪个面
   var FACE_ROT = { 1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180] };
   var dice = $("#dice"), scene = $("#scene");
@@ -558,8 +559,9 @@ textarea:focus{outline:none;border-color:rgba(53,224,208,.55)}
       rx += norm(r[0] - rx) + 360 * 2;
       ry += norm(r[1] - ry) + 360 * 3;
       tiltX = -5; tiltY = 5;                     // 落定时几乎扶正，让掷出的那一面正对观众
+      dy = 0;                                    // 正面朝上时不再需要竖向补偿
       scene.classList.add("flat");
-      dice.style.transform = "rotateX(" + tiltX + "deg) rotateY(" + tiltY +
+      dice.style.transform = "translateY(" + dy + "%) rotateX(" + tiltX + "deg) rotateY(" + tiltY +
         "deg) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
       rollSound();
       setTimeout(res, 2620);
@@ -693,8 +695,12 @@ textarea:focus{outline:none;border-color:rgba(53,224,208,.55)}
       '<button class="okAll" id="btnAllOk">全部标记为已完成</button>' +
       '<button class="again" id="btnAgain">再抽一轮</button>';
     setTimeout(function(){
-      resultsEl.scrollIntoView({behavior:"smooth", block:"center"});
-    }, 120);
+      var r = resultsEl.getBoundingClientRect();
+      var need = r.bottom - (window.innerHeight - 84);
+      if(need > 0){
+        window.scrollBy({ top: need, behavior: "smooth" });
+      }
+    }, 140);
   }
 
   /* ---------------- 标记 ---------------- */
@@ -761,10 +767,12 @@ textarea:focus{outline:none;border-color:rgba(53,224,208,.55)}
     faceTip.innerHTML = "先选好今天抽几个组，再点「确认」";
     scene.classList.remove("flat");
     tiltX = -18; tiltY = 22;
-    dice.style.transform = "rotateX(" + tiltX + "deg) rotateY(" + tiltY +
+    dy = -4.5;
+    dice.style.transform = "translateY(" + dy + "%) rotateX(" + tiltX + "deg) rotateY(" + tiltY +
       "deg) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
     tiltX = -18; tiltY = 22;
-    dice.style.transform = "rotateX(" + tiltX + "deg) rotateY(" + tiltY +
+    dy = -4.5;
+    dice.style.transform = "translateY(" + dy + "%) rotateX(" + tiltX + "deg) rotateY(" + tiltY +
       "deg) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
     setPhase("setup");
   }
